@@ -1,0 +1,53 @@
+[project]
+name = "ha-secret-action"
+version = "0.1.0"
+description = "Keep an alarm or lock code out of your Home Assistant automations."
+requires-python = ">=3.14.2"
+classifiers = ["Private :: Do Not Upload"]
+# Home Assistant gives the integration all that it needs.
+dependencies = []
+
+[dependency-groups]
+# The tests run in exactly this version. Dependabot offers each new one.
+dev = [
+    "diff-cover>=10",
+    "homeassistant==2026.12.4",
+    "pyright>=1.1.400",
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "pytest-cov>=6",
+    "ruff>=0.12",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "7 days"
+# The version is exact, and an owner of a home needs the test before the update, so it does not wait.
+exclude-newer-package = { homeassistant = false }
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]  # line length is the formatter's job
+
+[tool.pyright]
+include = ["custom_components", "tests"]
+extraPaths = ["tests"]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "--import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"
+asyncio_default_test_loop_scope = "module"
+
+[tool.coverage.run]
+branch = true
+source = ["custom_components"]
+# Absolute paths, because diff-cover does not find a relative one outside this folder.
+relative_files = false

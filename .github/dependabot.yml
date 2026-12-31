@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Each new Home Assistant version gets a pull request, and the tests show if this still works in it.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: daily
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
