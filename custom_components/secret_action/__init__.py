@@ -70,7 +70,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 "The data must not have the field of the value or a target."
             )
         domain, service = action.split(".", 1)
-        inner = {**data, one["field"]: one["value"], "entity_id": entities}
+        # Some actions take only one entity as text, and refuse a list with one entity in it.
+        target = entities[0] if len(entities) == 1 else entities
+        inner = {**data, one["field"]: one["value"], "entity_id": target}
         try:
             await hass.services.async_call(
                 domain, service, inner, blocking=True, context=call.context
