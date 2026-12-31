@@ -35,7 +35,20 @@ async def test_a_saved_automation_arms_and_disarms(house: House):
 async def test_more_data_goes_to_the_action(house: House):
     step = run(action="test.record", entity=[ALARM], data={"note": "demo"})
     assert await house.automation("more", step) is None
-    assert house.recorded[-1] == {"note": "demo", "code": CODE, "entity_id": [ALARM]}
+    assert house.recorded[-1] == {"note": "demo", "code": CODE, "entity_id": ALARM}
+
+
+async def test_one_entity_goes_out_as_text_and_more_as_a_list(house: House):
+    """An action that takes only one entity refuses a list, and then the alarm does not change."""
+    for number, entity in enumerate((ALARM, [ALARM])):
+        assert (
+            await house.automation(f"one_{number}", run(action="test.only_one", entity=entity))
+            is None
+        )
+        assert house.recorded[-1] == {"code": CODE, "entity_id": ALARM}
+    both = [ALARM, "alarm_control_panel.second"]
+    assert await house.automation("both", run(action="test.record", entity=both)) is None
+    assert house.recorded[-1] == {"code": CODE, "entity_id": both}
 
 
 async def refused(house: House, name: str, step: dict, sentence: str) -> None:

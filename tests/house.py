@@ -5,8 +5,10 @@ import logging
 from typing import Any
 
 import aiohttp
+import probatio as vol
 from homeassistant.auth.const import GROUP_ID_ADMIN
 from homeassistant.core import Event, HomeAssistant
+from homeassistant.helpers import config_validation as cv
 
 CODE = "90417263"
 WRONG = "55512089"
@@ -55,8 +57,8 @@ secret_action:
   demo_alarm:
     value: !secret demo_code
     field: code
-    actions: [{ARM}, {DISARM}, test.record]
-    entities: {ALARM}
+    actions: [{ARM}, {DISARM}, test.record, test.only_one]
+    entities: [{ALARM}, alarm_control_panel.second]
   demo_wrong:
     value: !secret wrong_code
     field: code
@@ -112,6 +114,9 @@ class House:
 
         self.hass.services.async_register("test", "record", record)
         self.hass.services.async_register("test", "echo", echo)
+        # As the actions of some alarm integrations: one entity as text, and no list.
+        only_one = vol.Schema({vol.Required("entity_id"): cv.entity_id, vol.Required("code"): str})
+        self.hass.services.async_register("test", "only_one", record, only_one)
         return self
 
     async def __aexit__(self, *_: object) -> None:
