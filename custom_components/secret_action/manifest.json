@@ -1,0 +1,13 @@
+{
+  "domain": "secret_action",
+  "name": "Secret action",
+  "codeowners": [
+    "@michaelferris"
+  ],
+  "documentation": "https://github.com/michaelferris/ha-secret-action",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/michaelferris/ha-secret-action/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

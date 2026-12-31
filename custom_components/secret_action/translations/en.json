@@ -1,0 +1,26 @@
+{
+  "services": {
+    "run": {
+      "name": "Run with a stored value",
+      "description": "Runs an action and puts a stored value in one of its fields. Only an automation can use this.",
+      "fields": {
+        "name": {
+          "name": "Name of the value",
+          "description": "The name in the settings of secret_action. Do not put the value here."
+        },
+        "action": {
+          "name": "Action",
+          "description": "The action to run. The settings of the value must list it."
+        },
+        "entity_id": {
+          "name": "Entities",
+          "description": "The entities for the action. The settings of the value must list each one."
+        },
+        "data": {
+          "name": "Data",
+          "description": "Other fields for the action. Do not add the field of the value or a target."
+        }
+      }
+    }
+  }
+}

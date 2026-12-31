@@ -1,0 +1,22 @@
+run:
+  fields:
+    name:
+      required: true
+      example: demo_alarm
+      selector:
+        text:
+    action:
+      required: true
+      example: alarm_control_panel.alarm_disarm
+      selector:
+        text:
+    entity_id:
+      required: true
+      example: alarm_control_panel.demo
+      selector:
+        entity:
+          multiple: true
+    data:
+      example: "{}"
+      selector:
+        object:
